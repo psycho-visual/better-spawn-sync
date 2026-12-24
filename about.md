@@ -4,15 +4,15 @@ In Geometry Dash, the song doesn't start at quite the same moment each time you 
 
 Song Sync starts the song at the same moment every attempt, so you can time your clicks to the music. There's nothing to set up.
 
-It only changes when the song starts. Physics, inputs and the level stay the same.
+It only changes song timing (on respawn, song triggers, and unpause). Physics, inputs and the level stay the same.
 
 ## Good to know
 
 - The sync takes about 25 seconds to settle after you open the game.
-- If you pause in the middle of an attempt, the song can be slightly off until you respawn.
-- It's made for levels with one song. A song started by a song trigger isn't synced when you reach the trigger, and a trigger right at the start of a level can make its song come in slightly late.
+- Song triggers and mid-attempt pause/resume are scheduled on FMOD's DSP clock. If a non-prepped song trigger takes longer than ~18 ms to load from disk, the mod skips further into the track to stay on beat (falling back to vanilla if loading stalls past 2 s).
 - It doesn't remove delay from Bluetooth headphones or speakers.
 - If you play for a list or leaderboard, check its rules on mods first.
+- Live timing measurements exist only for GD 2.2081 single-song respawns; song trigger and pause/resume timing have not been measured in-game yet.
 
 ## Test results
 

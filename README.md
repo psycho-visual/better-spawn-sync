@@ -18,12 +18,13 @@ Windows only. You need [Geode](https://geode-sdk.org). The mod shows up in the g
 
 ## Good to know
 
-- It only changes when the song starts. Physics and inputs stay the same.
-- **Song triggers:** the mod is made for levels with one song. A song started by a song trigger isn't synced when you reach the trigger, and a trigger right at the start of a level can make its song come in slightly late (up to about 30 ms).
+- It only changes song timing (on respawn, song triggers, and unpause). Physics and inputs stay the same.
+- **Song triggers:** both `Prep` + `Load Prep` and non-prepped song triggers are scheduled on FMOD's DSP clock. If a non-prepped trigger's audio file takes longer than ~18 ms to open from disk, the mod skips further into the track to stay on beat (if loading stalls past 2 s, the trigger falls back to vanilla start).
+- **Pausing mid-attempt:** unpausing re-seeks and schedules active music channels on FMOD's DSP clock using the same ~34 ms lookahead as respawning.
 - The sync takes about 25 seconds to settle after you open the game.
-- If you pause in the middle of an attempt, the song can be slightly off until you respawn.
 - It doesn't remove delay from Bluetooth headphones or speakers.
 - If you play for a list or leaderboard, check its rules on mods first.
+- Live timing measurements exist only for GD 2.2081 single-song respawns; GD 2.2091, song triggers, and pause/resume timing have not been measured in-game yet.
 
 ## Build
 
